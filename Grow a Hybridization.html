@@ -1,43 +1,281 @@
-<div class="news-image">
-    <img src="https://i.postimg.cc/pTDmHP2n/Edit-org-design.jpg" onclick="openNews()">
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grow a Hybridization - Explore and learn about plant hybridization">
+    <title>Grow a Hybridization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<div id="newsFull" onclick="closeNews()">
-    <img src="https://i.postimg.cc/pTDmHP2n/Edit-org-design.jpg">
-</div>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-<style>
-.news-image img{
-    width:100px;
-    cursor:pointer;
-}
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-#newsFull{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100vw;
-    height:100vh;
-    background:#000;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:99999;
-}
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
 
-#newsFull img{
-    width:100%;
-    height:100%;
-    object-fit:contain; /* Hiển thị toàn bộ ảnh */
-}
-</style>
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
 
-<script>
-function openNews(){
-    document.getElementById("newsFull").style.display="flex";
-}
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
 
-function closeNews(){
-    document.getElementById("newsFull").style.display="none";
-}
-</script>
+        .gallery-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .news-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .news-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .news-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .news-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .news-image .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .news-image:hover .overlay {
+            opacity: 1;
+        }
+
+        #newsFull {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        #newsFull.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        #newsFull img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 100000;
+        }
+
+        .close-btn:hover {
+            background: white;
+            transform: rotate(90deg);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .gallery-section {
+                padding: 20px;
+            }
+
+            .news-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 15px;
+            }
+
+            .close-btn {
+                top: 10px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 Grow a Hybridization</h1>
+            <p>Discover the art and science of plant hybridization</p>
+        </header>
+
+        <section class="gallery-section">
+            <h2 class="gallery-title">Image Gallery</h2>
+            <div class="news-gallery">
+                <div class="news-image" onclick="openNews(event)">
+                    <img src="https://i.postimg.cc/pTDmHP2n/Edit-org-design.jpg" alt="Organization Design">
+                    <div class="overlay">Click to view</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Grow a Hybridization. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for full image view -->
+    <div id="newsFull">
+        <button class="close-btn" onclick="closeNews()">×</button>
+        <div class="modal-content">
+            <img id="modalImage" src="https://i.postimg.cc/pTDmHP2n/Edit-org-design.jpg" alt="Full view">
+        </div>
+    </div>
+
+    <script>
+        function openNews(event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            const modal = document.getElementById("newsFull");
+            const img = event.target.closest('.news-image').querySelector('img');
+            const modalImg = document.getElementById('modalImage');
+            
+            modalImg.src = img.src;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNews() {
+            const modal = document.getElementById("newsFull");
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking on the background
+        document.getElementById('newsFull').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeNews();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeNews();
+            }
+        });
+    </script>
+</body>
+</html>
