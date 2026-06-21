@@ -1,0 +1,43 @@
+<div class="news-image">
+    <img src="https://i.postimg.cc/pTDmHP2n/Edit-org-design.jpg" onclick="openNews()">
+</div>
+
+<div id="newsFull" onclick="closeNews()">
+    <img src="https://i.postimg.cc/pTDmHP2n/Edit-org-design.jpg">
+</div>
+
+<style>
+.news-image img{
+    width:100px;
+    cursor:pointer;
+}
+
+#newsFull{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    background:#000;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+#newsFull img{
+    width:100%;
+    height:100%;
+    object-fit:contain; /* Hiển thị toàn bộ ảnh */
+}
+</style>
+
+<script>
+function openNews(){
+    document.getElementById("newsFull").style.display="flex";
+}
+
+function closeNews(){
+    document.getElementById("newsFull").style.display="none";
+}
+</script>
